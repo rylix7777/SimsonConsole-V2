@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Simson Intelligence Pro</title>
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --bg: #080a0f;
+            --card-bg: #11141d;
+            --text: #ffffff;
+            --text-dim: #6a7282;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0; padding: 15px;
+            display: flex; justify-content: center;
+            background-image: radial-gradient(circle at 50% 0%, #1a1f2e 0%, #080a0f 70%);
+            min-height: 100vh;
+        }
+
+        .container { width: 100%; max-width: 450px; }
+
+        /* Der Prank-Header */
+        .prank-header {
+            text-align: center;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.1), transparent);
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+        .prank-header p {
+            margin: 0;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 3px; color: #fff; text-align: center; margin-bottom: 25px; }
+        h2 { font-size: 0.8rem; text-transform: uppercase; color: var(--text-dim); margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .input-group { display: flex; flex-direction: column; }
+        label { font-size: 0.6rem; text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px; letter-spacing: 1px; }
+
+        input {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: bold;
+            outline: none;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .val-big { font-size: 2rem; font-weight: 800; color: var(--primary); }
+        input[type="range"] { -webkit-appearance: none; width: 100%; height: 4px; background: #222; border-radius: 2px; margin: 15px 0; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 15px var(--primary); cursor: pointer; }
+
+        .main-res {
+            background: var(--primary);
+            color: #000;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .main-res span { display: block; font-weight: 900; font-size: 2.5rem; }
+        .main-res label { color: rgba(0,0,0,0.6); font-weight: bold; margin: 0; }
+
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-box { background: var(--glass); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+        .stat-box b { display: block; font-size: 1.1rem; }
+        .stat-box small { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; }
+
+        .collapsible { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .open { max-height: 500px; margin-top: 15px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.75rem; text-align: center; }
+        th { color: var(--primary); padding: 8px; border-bottom: 1px solid var(--border); }
+        td { padding: 8px; border-bottom: 1px solid var(--border); color: #888; }
+        .highlight { color: #fff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="prank-header">
+        <p>⚠️ INFO: Die Schwalbe ist die beste Simson!</p>
+    </div>
+
+    <h1>Console v2.0</h1>
+
+    <div class="card">
+        <div class="input-grid">
+            <div class="input-group">
+                <label>Benzin (L)</label>
+                <input type="number" id="liters" placeholder="0.00" step="0.01" oninput="run()">
+            </div>
+            <div class="input-group">
+                <label>Preis (€/L)</label>
+                <input type="number" id="price" value="1.75" step="0.01" oninput="run()">
+            </div>
+        </div>
+
+        <div class="input-group" style="margin-bottom: 20px;">
+            <label>Eigener Verbrauch (L/100km)</label>
+            <input type="number" id="consump" value="3.0" step="0.1" oninput="run()">
+        </div>
+
+        <div class="slider-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label>Mischung 1:</label>
+                <span class="val-big" id="ratioVal">50</span>
+            </div>
+            <input type="range" id="ratio" min="10" max="75" value="50" oninput="updateRatio(this.value)">
+        </div>
+
+        <div class="main-res">
+            <label>Öl-Menge</label>
+            <span id="resOil">0 ml</span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <b id="resPrice">0.00 €</b>
+                <small>Kosten</small>
+            </div>
+            <div class="stat-box">
+                <b id="resRange">0 km</b>
+                <small>Reichweite</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 onclick="this.nextElementSibling.classList.toggle('open')">Misch-Tabelle anzeigen</h2>
+        <div class="collapsible">
+            <table id="matrix"></table>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = () => {
+        const r = localStorage.getItem('r') || 50;
+        const p = localStorage.getItem('p') || 1.75;
+        const c = localStorage.getItem('c') || 3.0;
+        document.getElementById('ratio').value = r;
+        document.getElementById('ratioVal').innerText = r;
+        document.getElementById('price').value = p;
+        document.getElementById('consump').value = c;
+        renderTable();
+        run();
+    };
+
+    function updateRatio(v) {
+        document.getElementById('ratioVal').innerText = v;
+        localStorage.setItem('r', v);
+        run();
+    }
+
+    function run() {
+        const l = parseFloat(document.getElementById('liters').value) || 0;
+        const r = parseInt(document.getElementById('ratio').value);
+        const p = parseFloat(document.getElementById('price').value) || 0;
+        const c = parseFloat(document.getElementById('consump').value) || 3.0;
+
+        localStorage.setItem('p', p);
+        localStorage.setItem('c', c);
+
+        const ml = (l * 1000) / r;
+        document.getElementById('resOil').innerText = Math.round(ml) + " ml";
+        document.getElementById('resPrice').innerText = (l * p).toFixed(2) + " €";
+        
+        const range = (l / c) * 100;
+        document.getElementById('resRange').innerText = Math.round(range) + " km";
+    }
+
+    function renderTable() {
+        const rats = [25, 33, 50, 60];
+        const lits = [1, 2, 5, 8, 10];
+        let h = '<tr><th>L</th>';
+        rats.forEach(r => h += `<th>1:${r}</th>`);
+        h += '</tr>';
+        lits.forEach(l => {
+            h += `<tr><td class="highlight">${l}L</td>`;
+            rats.forEach(r => h += `<td>${Math.round((l*1000)/r)}</td>`);
+            h += '</tr>';
+        });
+        document.getElementById('matrix').innerHTML = h;
+    }
+</script>
+
+</body>
+</html>
